@@ -9,7 +9,6 @@ import javax.swing.table.DefaultTableModel;
 public class VentanaEmpleado extends Frame {
 
     // Componentes de la interfaz gráfica
-
 private TextField txtId;
 private TextField txtNombre;
 private TextField txtFechaInicio;
@@ -105,12 +104,36 @@ private DefaultTableModel modeloTabla;
 
     // Método para configurar la tabla de datos
     private void configurarTablaDeDatos() {
-       
+        String[] columnas = {
+            "ID", "Nombre", "Fecha Inicio", "Fecha Término",
+            "Tipo Contrato", "Plan Salud", "AFP"
+        };
+        modeloTabla = new DefaultTableModel(columnas, 0);
+        tablaEmpleados = new JTable(modeloTabla);
+
+        JScrollPane recuadro = new JScrollPane(tablaEmpleados);
+        recuadro.setBounds(300, 70, 670, 285);
+        recuadro.getViewport().setBackground(Color.WHITE);
+        add(recuadro);
     }
 
     // Método para configurar los botones y sus eventos
     private void configurarBotonesDeEventos() {
-       
+        btnAgregar = new Button("Agregar");
+        btnAgregar.setBounds(30, 280, 120, 30);
+        add(btnAgregar);
+
+        btnConsultar = new Button("Consultar");
+        btnConsultar.setBounds(160, 280, 120, 30);
+        add(btnConsultar);
+
+        btnModificar = new Button("Modificar");
+        btnModificar.setBounds(30, 320, 120, 30);
+        add(btnModificar);
+
+        btnEliminar = new Button("Eliminar");
+        btnEliminar.setBounds(160, 320, 120, 30);
+        add(btnEliminar);
     }
 
     // Método para los eventos de los botones
