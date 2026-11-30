@@ -9,26 +9,26 @@ import javax.swing.table.DefaultTableModel;
 public class VentanaEmpleado extends Frame {
 
     // Componentes de la interfaz gráfica
-private TextField txtId;
-private TextField txtNombre;
-private TextField txtFechaInicio;
-private TextField txtFechaTermino;
+    private TextField campoIdEmpleado;
+    private TextField campoNombreEmpleado;
+    private TextField campoFechaInicio;
+    private TextField campoFechaTermino;
 
-private Choice cmbTipoContrato;
+    private Choice selectorTipoContrato;
 
-private Checkbox chkPlanSalud;
-private Checkbox chkAFP;
+    private Checkbox casillaPlanSalud;
+    private Checkbox casillaAfp;
 
-private Button btnAgregar;
-private Button btnConsultar;
-private Button btnModificar;
-private Button btnEliminar;
+    private Button botonAgregar;
+    private Button botonConsultar;
+    private Button botonModificar;
+    private Button botonEliminar;
 
 
-private JTable tablaEmpleados;
-private DefaultTableModel modeloTabla;
+    private JTable tablaEmpleados;
+    private DefaultTableModel modeloTabla;
 
-  
+
     // Constructor de la ventana
     public VentanaEmpleado() {
         setLayout(null);
@@ -44,63 +44,63 @@ private DefaultTableModel modeloTabla;
 
     // Método de configuración para los campos de entrada
     private void configurarCamposDeEntradas() {
-        Label lblTitulo = new Label("Sistema de Gestión de Pagos");
-    lblTitulo.setBounds(30, 30, 300, 30);
-    lblTitulo.setFont(new Font("Arial", Font.BOLD, 18));
-    add(lblTitulo);
+        Label etiquetaTitulo = new Label("Sistema de Gestión de Pagos");
+        etiquetaTitulo.setBounds(30, 30, 300, 30);
+        etiquetaTitulo.setFont(new Font("Arial", Font.BOLD, 18));
+        add(etiquetaTitulo);
 
-    Label lblId = new Label("ID Empleado:");
-    lblId.setBounds(30, 70, 100, 25);
-    add(lblId);
+        Label etiquetaIdEmpleado = new Label("ID Empleado:");
+        etiquetaIdEmpleado.setBounds(30, 70, 100, 25);
+        add(etiquetaIdEmpleado);
 
-    txtId = new TextField();
-    txtId.setBounds(130, 70, 150, 25);
-    add(txtId);
+        campoIdEmpleado = new TextField();
+        campoIdEmpleado.setBounds(130, 70, 150, 25);
+        add(campoIdEmpleado);
 
-    Label lblNombre = new Label("Nombre:");
-    lblNombre.setBounds(30, 105, 100, 25);
-    add(lblNombre);
+        Label etiquetaNombre = new Label("Nombre:");
+        etiquetaNombre.setBounds(30, 105, 100, 25);
+        add(etiquetaNombre);
 
-    txtNombre = new TextField();
-    txtNombre.setBounds(130, 105, 150, 25);
-    add(txtNombre);
+        campoNombreEmpleado = new TextField();
+        campoNombreEmpleado.setBounds(130, 105, 150, 25);
+        add(campoNombreEmpleado);
 
-    Label lblFechaInicio = new Label("Fecha Inicio:");
-    lblFechaInicio.setBounds(30, 140, 100, 25);
-    add(lblFechaInicio);
+        Label etiquetaFechaInicio = new Label("Fecha Inicio:");
+        etiquetaFechaInicio.setBounds(30, 140, 100, 25);
+        add(etiquetaFechaInicio);
 
-    txtFechaInicio = new TextField();
-    txtFechaInicio.setBounds(130, 140, 150, 25);
-    add(txtFechaInicio);
+        campoFechaInicio = new TextField();
+        campoFechaInicio.setBounds(130, 140, 150, 25);
+        add(campoFechaInicio);
 
-    Label lblFechaTermino = new Label("Fecha Término:");
-    lblFechaTermino.setBounds(30, 175, 100, 25);
-    add(lblFechaTermino);
+        Label etiquetaFechaTermino = new Label("Fecha Término:");
+        etiquetaFechaTermino.setBounds(30, 175, 100, 25);
+        add(etiquetaFechaTermino);
 
-    txtFechaTermino = new TextField();
-    txtFechaTermino.setBounds(130, 175, 150, 25);
-    add(txtFechaTermino);
+        campoFechaTermino = new TextField();
+        campoFechaTermino.setBounds(130, 175, 150, 25);
+        add(campoFechaTermino);
 
-    Label lblContrato = new Label("Tipo Contrato:");
-    lblContrato.setBounds(30, 210, 100, 25);
-    add(lblContrato);
+        Label etiquetaTipoContrato = new Label("Tipo Contrato:");
+        etiquetaTipoContrato.setBounds(30, 210, 100, 25);
+        add(etiquetaTipoContrato);
 
-    cmbTipoContrato = new Choice();
-    cmbTipoContrato.add("Indefinido");
-    cmbTipoContrato.add("Plazo fijo");
-    cmbTipoContrato.add("Por obra");
+        selectorTipoContrato = new Choice();
+        selectorTipoContrato.add("Indefinido");
+        selectorTipoContrato.add("Plazo fijo");
+        selectorTipoContrato.add("Por obra");
 
-    cmbTipoContrato.setBounds(130, 210, 150, 25);
-    add(cmbTipoContrato);
+        selectorTipoContrato.setBounds(130, 210, 150, 25);
+        add(selectorTipoContrato);
 
-    chkPlanSalud = new Checkbox("Plan de Salud");
-    chkPlanSalud.setBounds(30, 245, 120, 25);
-    add(chkPlanSalud);
+        casillaPlanSalud = new Checkbox("Plan de Salud");
+        casillaPlanSalud.setBounds(30, 245, 120, 25);
+        add(casillaPlanSalud);
 
-    chkAFP = new Checkbox("AFP");
-    chkAFP.setBounds(160, 245, 80, 25);
-    add(chkAFP);
-}
+        casillaAfp = new Checkbox("AFP");
+        casillaAfp.setBounds(160, 245, 80, 25);
+        add(casillaAfp);
+    }
 
     // Método para configurar la tabla de datos
     private void configurarTablaDeDatos() {
@@ -110,6 +110,8 @@ private DefaultTableModel modeloTabla;
         };
         modeloTabla = new DefaultTableModel(columnas, 0);
         tablaEmpleados = new JTable(modeloTabla);
+        // Los cambios se hacen con los botones del formulario.
+        tablaEmpleados.setDefaultEditor(Object.class, null);
 
         JScrollPane recuadro = new JScrollPane(tablaEmpleados);
         recuadro.setBounds(300, 70, 670, 285);
@@ -119,32 +121,80 @@ private DefaultTableModel modeloTabla;
 
     // Método para configurar los botones y sus eventos
     private void configurarBotonesDeEventos() {
-        btnAgregar = new Button("Agregar");
-        btnAgregar.setBounds(30, 280, 120, 30);
-        add(btnAgregar);
+        botonAgregar = new Button("Agregar");
+        botonAgregar.setBounds(30, 280, 120, 30);
+        add(botonAgregar);
 
-        btnConsultar = new Button("Consultar");
-        btnConsultar.setBounds(160, 280, 120, 30);
-        add(btnConsultar);
+        botonConsultar = new Button("Consultar");
+        botonConsultar.setBounds(160, 280, 120, 30);
+        add(botonConsultar);
 
-        btnModificar = new Button("Modificar");
-        btnModificar.setBounds(30, 320, 120, 30);
-        add(btnModificar);
+        botonModificar = new Button("Modificar");
+        botonModificar.setBounds(30, 320, 120, 30);
+        add(botonModificar);
 
-        btnEliminar = new Button("Eliminar");
-        btnEliminar.setBounds(160, 320, 120, 30);
-        add(btnEliminar);
+        botonEliminar = new Button("Eliminar");
+        botonEliminar.setBounds(160, 320, 120, 30);
+        add(botonEliminar);
     }
 
     // Método para los eventos de los botones
     private void configurarEventos() {
-       
+
 
         addWindowListener(new WindowAdapter() {
             @Override
-            public void windowClosing(WindowEvent e) {
+            public void windowClosing(WindowEvent evento) {
                 System.exit(0);
             }
         });
+    }
+    // Permiten al controlador leer el formulario y conectar los botones.
+    public TextField getCampoIdEmpleado() {
+        return campoIdEmpleado;
+    }
+
+    public TextField getCampoNombreEmpleado() {
+        return campoNombreEmpleado;
+    }
+
+    public TextField getCampoFechaInicio() {
+        return campoFechaInicio;
+    }
+
+    public TextField getCampoFechaTermino() {
+        return campoFechaTermino;
+    }
+
+    public Choice getSelectorTipoContrato() {
+        return selectorTipoContrato;
+    }
+
+    public Checkbox getCasillaPlanSalud() {
+        return casillaPlanSalud;
+    }
+
+    public Checkbox getCasillaAfp() {
+        return casillaAfp;
+    }
+
+    public Button getBotonAgregar() {
+        return botonAgregar;
+    }
+
+    public Button getBotonConsultar() {
+        return botonConsultar;
+    }
+
+    public Button getBotonModificar() {
+        return botonModificar;
+    }
+
+    public Button getBotonEliminar() {
+        return botonEliminar;
+    }
+
+    public DefaultTableModel getModeloTabla() {
+        return modeloTabla;
     }
 }

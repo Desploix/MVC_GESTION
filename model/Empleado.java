@@ -1,6 +1,7 @@
 package model;
 import java.sql.Date;
 
+// Representa los datos de un empleado.
 public class Empleado {
  
 
@@ -13,6 +14,7 @@ public class Empleado {
     private boolean afp;
 
 
+    // Inicializa los datos al crear un empleado.
     public Empleado(int idEmpleado, String nombreEmpleado,
                     Date fechaInicio, Date fechaTermino,
                     String tipoContrato, boolean planSalud,
@@ -27,6 +29,7 @@ public class Empleado {
         this.afp = afp;
     }
 
+    // Los getters permiten consultar los datos almacenados.
     public int getIdEmpleado() {
         return idEmpleado;
     }
@@ -56,6 +59,7 @@ public class Empleado {
     }
 
 
+    // Los setters permiten actualizar cada dato.
     public void setIdEmpleado(int idEmpleado) {
         this.idEmpleado = idEmpleado;
     }

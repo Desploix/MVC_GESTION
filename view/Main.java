@@ -1,10 +1,17 @@
 package view;
 
+import controller.ControladorEmpleado;
+import javax.swing.SwingUtilities;
+import model.RegistroEmpleados;
+
 public class Main {
-    public static void main(String[] args) {
-        // Crea una instancia de la ventana principal de la aplicación
-        VentanaEmpleado miVentana = new VentanaEmpleado();
-        miVentana.setVisible(true); // Hace visible la ventana en la interfaz gráfica
+    public static void main(String[] argumentos) {
+        // Crea la vista y el modelo, luego los conecta con el controlador.
+        SwingUtilities.invokeLater(() -> {
+            VentanaEmpleado ventanaEmpleado = new VentanaEmpleado();
+            RegistroEmpleados registroEmpleados = new RegistroEmpleados();
+            new ControladorEmpleado(ventanaEmpleado, registroEmpleados);
+            ventanaEmpleado.setVisible(true);
+        });
     }
 }
- 
